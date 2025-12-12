@@ -11,8 +11,9 @@ ingress:
   enabled: false
 
 config:
-  POSTGRES_HOST: db 
   POSTGRES_PORT: 5432
-  POSTGRES_USER: goit_user
-  POSTGRES_DB: goit_db
-  POSTGRES_PASSWORD: goitpassword
+  POSTGRES_HOST: db 
+  POSTGRES_USER: django_user
+  POSTGRES_DB: django_db
+  POSTGRES_PASSWORD: pass9764gd
+

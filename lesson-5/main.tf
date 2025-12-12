@@ -1,7 +1,7 @@
 # Підключаємо модуль для S3 та DynamoDB
 module "s3_backend" {
   source = "./modules/s3-backend"                # Шлях до модуля
-  bucket_name = "terraform-state-bucket-455462"  # Ім'я S3-бакета
+  bucket_name = "terraform-state-bucket-475462"  # Ім'я S3-бакета
   table_name  = "terraform-locks"                # Ім'я DynamoDB
 }
 
@@ -19,6 +19,17 @@ module "vpc" {
 
 module "ecr" {
   source      = "./modules/ecr"
-  ecr_name    = "lesson-5-ecr"
+  ecr_name    = "lesson-6-ecr"
   scan_on_push = true
+}
+
+
+module "eks" {
+  source          = "./modules/eks"          
+  cluster_name    = "goit-eks-cluster-demo"            # Назва кластера
+  subnet_ids      = module.vpc.public_subnets     # ID підмереж
+  instance_type   = "t2.micro"                    # Тип інстансів
+  desired_size    = 1                             # Бажана кількість нодів
+  max_size        = 2                             # Максимальна кількість нодів
+  min_size        = 1                             # Мінімальна кількість нодів
 }

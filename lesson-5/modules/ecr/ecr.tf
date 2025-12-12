@@ -28,8 +28,3 @@ data "aws_iam_policy_document" "ecr_repo_policy" {
   }
 }
 
-# Прикріплюємо політику доступу до репозиторію
-resource "aws_ecr_repository_policy" "this" {
-  repository = aws_ecr_repository.this.name
-  policy     = data.aws_iam_policy_document.ecr_repo_policy.json
-}
